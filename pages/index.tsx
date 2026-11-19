@@ -343,6 +343,15 @@ export default function Home() {
       link: null,
     },
     {
+      name: 'Eat Wisely',
+      status: 'Build Challenge',
+      statusColor: 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200',
+      description:
+        'A menu scanner that flags allergen risks and recommends dishes you\'ll love based on a personal taste and allergy profile — cross-cuisine matching is the differentiator over a plain allergen filter. Built for the Agentic AI PM Certification.',
+      tags: ['AI / Agents', 'Consumer', 'Next.js'],
+      link: 'https://github.com/mandarkashikar/eat-wisely',
+    },
+    {
       name: 'Studio Ocea',
       status: 'Live',
       statusColor: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
