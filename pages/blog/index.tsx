@@ -33,6 +33,7 @@ export default function BlogIndex({ lessons }: Props) {
             <h1 className="text-4xl font-bold text-black dark:text-white mb-2">Decoding Agentic Commerce</h1>
             <p className="text-lg text-gray-600 dark:text-gray-400">A 90-day learning program for product managers</p>
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-500">By Mandar Kashikar</p>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-500">I used AI to draft these lessons and reviewed each one before publishing.</p>
           </div>
         </header>
 

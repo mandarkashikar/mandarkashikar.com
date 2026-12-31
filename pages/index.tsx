@@ -471,7 +471,7 @@ export default function Home() {
                 I launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. I drove the Wix integration end-to-end. After launch, I found the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion. Activation went from 40% to ~65% and time to first transaction dropped from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
               </p>
               <p>
-                I also lead the AI Builders community across U.S. Bank, where I help product and engineering teams learn to build with AI.
+                I also lead the AI Builders community across U.S. Bank.
               </p>
               <p>
                 Outside work, I build practical experiments in AI and commerce, from a LinkedIn slop filter to a 90-day field study on agentic commerce. With my wife I run <a href="https://studioocea.com" target="_blank" rel="noopener noreferrer" className="text-[var(--portfolio-accent)] hover:underline">Studio Ocea</a>, a small custom-artwork brand for modern homes.
