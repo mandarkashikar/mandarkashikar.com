@@ -23,24 +23,24 @@ export default function BlogIndex({ lessons }: Props) {
         <meta name="description" content="A structured 90-day learning program exploring agentic commerce, AI-powered shopping, and product management strategies." />
         <link rel="canonical" href="https://www.mandark.dev/blog" />
       </Head>
-      <div className="min-h-screen bg-white dark:bg-black transition-colors">
+      <div className="min-h-screen bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] transition-colors">
         {/* Header */}
-        <header className="border-b border-gray-200 dark:border-gray-800">
+        <header className="border-b border-[var(--portfolio-line)]">
           <div className="mx-auto max-w-4xl px-6 py-8">
-            <Link href="/" className="mb-8 inline-block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white">
-              ← Back to Home
+            <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[var(--portfolio-faint)] transition-colors hover:text-[var(--portfolio-accent)]">
+              <span aria-hidden="true">←</span> Back to home
             </Link>
-            <h1 className="text-4xl font-bold text-black dark:text-white mb-2">Decoding Agentic Commerce</h1>
-            <p className="text-lg text-gray-600 dark:text-gray-400">A 90-day learning program for product managers</p>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-500">By Mandar Kashikar</p>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-500">I used AI to draft these lessons and reviewed each one before publishing.</p>
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[var(--portfolio-text)] mb-2">Decoding Agentic Commerce</h1>
+            <p className="text-lg text-[var(--portfolio-muted)]">A 90-day learning program for product managers</p>
+            <p className="mt-2 text-sm text-[var(--portfolio-faint)]">By Mandar Kashikar</p>
+            <p className="mt-1 text-sm text-[var(--portfolio-faint)]">I used AI to draft these lessons and reviewed each one before publishing.</p>
           </div>
         </header>
 
         {/* Main Content */}
         <main className="mx-auto max-w-4xl px-6 py-12">
           <div className="mb-12">
-            <p className="text-gray-700 dark:text-gray-300 mb-6">
+            <p className="text-[var(--portfolio-muted)] mb-6">
               Join this structured learning journey into agentic commerce. From basics to advanced orchestration, explore how AI agents are transforming e-commerce for SMBs.
             </p>
           </div>
@@ -51,28 +51,28 @@ export default function BlogIndex({ lessons }: Props) {
             <Link
               key={lesson.day}
               href={`/blog/${lesson.day}`}
-              className="block p-4 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-gray-400 dark:hover:border-gray-600 transition-all hover:bg-gray-50 dark:hover:bg-gray-900/50"
+              className="group block p-4 border border-[var(--portfolio-line)] rounded-lg bg-[var(--portfolio-surface)] transition-colors hover:border-[var(--portfolio-accent)] hover:bg-[var(--portfolio-surface-2)]"
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-baseline gap-3 mb-2">
-                    <span className="text-sm font-medium text-gray-500 dark:text-gray-500">Day {lesson.day}/90</span>
-                    <h3 className="text-lg font-semibold text-black dark:text-white">{lesson.title}</h3>
+                    <span className="font-mono text-xs text-[var(--portfolio-faint)]">Day {lesson.day}/90</span>
+                    <h3 className="text-lg font-semibold text-[var(--portfolio-text)] group-hover:text-[var(--portfolio-accent)]">{lesson.title}</h3>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                  <div className="flex items-center gap-4 text-sm text-[var(--portfolio-faint)]">
                     <time dateTime={lesson.date}>{new Date(lesson.date).toLocaleDateString()}</time>
                     <span>{lesson.readingTime} min read</span>
                   </div>
                 </div>
-                <div className="ml-4 text-gray-400 dark:text-gray-600">→</div>
+                <div className="ml-4 text-[var(--portfolio-accent)] transition-transform group-hover:translate-x-1">→</div>
               </div>
             </Link>
             ))}
           </div>
 
           {/* Progress */}
-          <div className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+          <div className="mt-16 pt-8 border-t border-[var(--portfolio-line)]">
+            <p className="text-sm text-[var(--portfolio-muted)]">
               Showing {lessons.length} of 90 lessons.
             </p>
           </div>
