@@ -80,10 +80,10 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
 
   if (router.isFallback || !lesson) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] flex items-center justify-center">
         <div className="text-center">
-          <div className="h-8 bg-gray-300 dark:bg-gray-700 rounded w-48 mx-auto mb-4 animate-pulse"></div>
-          <div className="h-12 bg-gray-300 dark:bg-gray-700 rounded w-96 mx-auto animate-pulse"></div>
+          <div className="h-8 bg-[var(--portfolio-surface-2)] rounded w-48 mx-auto mb-4 animate-pulse"></div>
+          <div className="h-12 bg-[var(--portfolio-surface-2)] rounded w-96 mx-auto animate-pulse"></div>
         </div>
       </div>
     );
@@ -135,23 +135,23 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
         />
         <link rel="canonical" href={`https://www.mandark.dev/blog/${lesson.day}`} />
       </Head>
-      <div className="min-h-screen bg-white dark:bg-black transition-colors">
+      <div className="min-h-screen bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] transition-colors">
         {/* Header */}
-        <header className="border-b border-gray-200 dark:border-gray-800">
+        <header className="border-b border-[var(--portfolio-line)]">
           <div className="mx-auto max-w-3xl px-6 py-8">
             <Link
               href="/blog"
-              className="mb-8 inline-block text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white"
+              className="mb-8 inline-block text-sm font-medium text-[var(--portfolio-faint)] transition-colors hover:text-[var(--portfolio-accent)]"
             >
               ← All lessons
             </Link>
             <div className="mb-4">
-              <span className="text-sm font-medium text-gray-500 dark:text-gray-500">
+              <span className="text-sm font-medium text-[var(--portfolio-faint)]">
                 Day {lesson.day} of 90
               </span>
             </div>
-            <h1 className="text-4xl font-bold text-black dark:text-white mb-4">{lesson.title}</h1>
-            <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+            <h1 className="text-4xl font-bold text-[var(--portfolio-text)] mb-4">{lesson.title}</h1>
+            <div className="flex items-center gap-4 text-sm text-[var(--portfolio-muted)]">
               <span>By Mandar Kashikar</span>
               <time dateTime={lesson.date}>
                 {new Date(lesson.date).toLocaleDateString()}
@@ -165,14 +165,14 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
         <main className="mx-auto max-w-3xl px-6 py-12">
           {/* Concept Section */}
           <section className="mb-12">
-            <h2 className="text-2xl font-bold text-black dark:text-white mb-6">Key Concepts</h2>
+            <h2 className="text-2xl font-bold text-[var(--portfolio-text)] mb-6">Key Concepts</h2>
             <ul className="space-y-4">
               {lesson.concept.map((point, idx) => (
                 <li key={idx} className="flex gap-4">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-xs font-medium text-gray-600 dark:text-gray-400">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--portfolio-surface-2)] flex items-center justify-center text-xs font-medium text-[var(--portfolio-muted)]">
                     {idx + 1}
                   </span>
-                  <span className="text-gray-700 dark:text-gray-300">{point}</span>
+                  <span className="text-[var(--portfolio-muted)]">{point}</span>
                 </li>
               ))}
             </ul>
@@ -180,14 +180,14 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
 
           {/* Why It Matters Section */}
           <section className="mb-12">
-            <h2 className="text-2xl font-bold text-black dark:text-white mb-6">
+            <h2 className="text-2xl font-bold text-[var(--portfolio-text)] mb-6">
               Why It Matters for PMs
             </h2>
             <div className="space-y-4">
               {lesson.whyItMatters.map((reason, idx) => (
                 <div
                   key={idx}
-                  className="p-4 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/50"
+                  className="p-4 border border-[var(--portfolio-line)] rounded-lg bg-[var(--portfolio-surface)]"
                 >
                   <div
                     dangerouslySetInnerHTML={{
@@ -195,7 +195,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold">$1</strong>')
                         .replace(/\n/g, '<br />'),
                     }}
-                    className="text-gray-700 dark:text-gray-300"
+                    className="text-[var(--portfolio-muted)]"
                   />
                 </div>
               ))}
@@ -204,22 +204,22 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
 
           {/* Quiz Section */}
           <section className="mb-12">
-            <h2 className="text-2xl font-bold text-black dark:text-white mb-6">
+            <h2 className="text-2xl font-bold text-[var(--portfolio-text)] mb-6">
               Test Your Understanding
             </h2>
             <div className="space-y-8">
               {lesson.quiz.map((question, idx) => (
                 <div
                   key={idx}
-                  className="border border-gray-200 dark:border-gray-800 rounded-lg p-6"
+                  className="border border-[var(--portfolio-line)] rounded-lg p-6"
                 >
                   <div className="mb-4">
-                    <p className="font-semibold text-black dark:text-white mb-2">
+                    <p className="font-semibold text-[var(--portfolio-text)] mb-2">
                       {question.type === 'mcq'
                         ? `Question ${idx + 1} (Multiple Choice)`
                         : `Question ${idx + 1} (Short Answer)`}
                     </p>
-                    <p className="text-gray-700 dark:text-gray-300">{question.question}</p>
+                    <p className="text-[var(--portfolio-muted)]">{question.question}</p>
                   </div>
 
                   {question.type === 'mcq' && question.options ? (
@@ -227,7 +227,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                       {question.options.map((option, optIdx) => (
                         <label
                           key={optIdx}
-                          className="flex items-start gap-3 p-3 rounded border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50 cursor-pointer transition-colors"
+                          className="flex items-start gap-3 p-3 rounded border border-[var(--portfolio-line)] hover:bg-[var(--portfolio-surface-2)] cursor-pointer transition-colors"
                         >
                           <input
                             type="radio"
@@ -237,26 +237,26 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                             onChange={() => selectMcqAnswer(idx, optIdx)}
                             className="mt-1"
                           />
-                          <span className="text-gray-700 dark:text-gray-300">{option}</span>
+                          <span className="text-[var(--portfolio-muted)]">{option}</span>
                         </label>
                       ))}
                     </div>
                   ) : (
-                    <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-900/50 rounded border border-gray-200 dark:border-gray-800 text-sm text-gray-600 dark:text-gray-400">
+                    <div className="mb-4 p-3 bg-[var(--portfolio-surface)] rounded border border-[var(--portfolio-line)] text-sm text-[var(--portfolio-muted)]">
                       Think about your answer before revealing the explanation.
                     </div>
                   )}
 
                   <button
                     onClick={() => toggleAnswer(idx)}
-                    className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300"
+                    className="text-sm font-medium text-[var(--portfolio-accent)] hover:underline"
                   >
                     {expandedAnswers.includes(idx) ? '− Hide' : '+ Show'} Answer
                   </button>
 
                   {expandedAnswers.includes(idx) && (
-                    <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-                      <p className="text-sm text-gray-700 dark:text-gray-300">
+                    <div className="mt-4 pt-4 border-t border-[var(--portfolio-line)]">
+                      <p className="text-sm text-[var(--portfolio-muted)]">
                         {question.type === 'mcq'
                           ? getMcqAnswers()[
                               lesson.quiz.slice(0, idx).filter((q) => q.type === 'mcq').length
@@ -273,14 +273,14 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
           </section>
 
           {/* Navigation */}
-          <div className="flex gap-4 justify-between pt-12 border-t border-gray-200 dark:border-gray-800">
+          <div className="flex gap-4 justify-between pt-12 border-t border-[var(--portfolio-line)]">
             {previousLesson ? (
               <Link
                 href={`/blog/${previousLesson.day}`}
-                className="flex-1 px-4 py-3 rounded border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors text-center"
+                className="flex-1 px-4 py-3 rounded border border-[var(--portfolio-line)] hover:bg-[var(--portfolio-surface-2)] transition-colors text-center"
               >
-                <div className="text-xs text-gray-500 dark:text-gray-500">Previous</div>
-                <div className="font-semibold text-black dark:text-white">Day {previousLesson.day}</div>
+                <div className="text-xs text-[var(--portfolio-faint)]">Previous</div>
+                <div className="font-semibold text-[var(--portfolio-text)]">Day {previousLesson.day}</div>
               </Link>
             ) : (
               <div />
@@ -288,10 +288,10 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
             {nextLesson ? (
               <Link
                 href={`/blog/${nextLesson.day}`}
-                className="flex-1 px-4 py-3 rounded border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors text-center"
+                className="flex-1 px-4 py-3 rounded border border-[var(--portfolio-line)] hover:bg-[var(--portfolio-surface-2)] transition-colors text-center"
               >
-                <div className="text-xs text-gray-500 dark:text-gray-500">Next</div>
-                <div className="font-semibold text-black dark:text-white">Day {nextLesson.day}</div>
+                <div className="text-xs text-[var(--portfolio-faint)]">Next</div>
+                <div className="font-semibold text-[var(--portfolio-text)]">Day {nextLesson.day}</div>
               </Link>
             ) : (
               <div />
