@@ -346,14 +346,6 @@ export default function Home() {
       link: 'https://github.com/mandarkashikar/eat-wisely',
     },
     {
-      name: 'Lenny\'s Office Hours',
-      status: 'Prototype',
-      description:
-        'A PM learning simulator with a Beluga-style group chat UI. You pick a topic and 2 to 4 PM guests, and the app replies in their voice, grounded in local transcript passages for each guest. It has a follow-up loop, a hot-seat prompt, and a session summary with quotes and weekly actions.',
-      tags: ['AI / Agents', 'PM Learning', 'Next.js'],
-      link: null,
-    },
-    {
       name: 'Decoding Agentic Commerce',
       status: 'Active',
       description:
