@@ -5,13 +5,13 @@ export default function ElavonActivation() {
   return (
     <>
       <Head>
-        <title>How I took merchant activation from 40% to ~65% — Mandar Kashikar</title>
+        <title>How I rebuilt merchant onboarding and took activation from 40% to ~65% — Mandar Kashikar</title>
         <meta
           name="description"
-          content="A product case study on rebuilding merchant activation at Elavon Business Solutions, lifting activation from 40% to about 65% and cutting time to first transaction from 40 days to 19."
+          content="A product case study on rebuilding merchant onboarding at Elavon Business Solutions, lifting activation from 40% to about 65% for merchants who went through the new onboarding, and cutting time to first transaction from 40 days to 19."
         />
         <link rel="canonical" href="https://www.mandark.dev/work/elavon-activation" />
-        <meta property="og:title" content="How I took merchant activation from 40% to ~65%" />
+        <meta property="og:title" content="How I rebuilt merchant onboarding and took activation from 40% to ~65%" />
         <meta
           property="og:description"
           content="A product case study on rebuilding merchant activation at Elavon Business Solutions."
@@ -36,7 +36,7 @@ export default function ElavonActivation() {
           <header className="mt-10">
             <div className="h-1 w-16 rounded-full bg-[var(--portfolio-accent)]" aria-hidden="true" />
             <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
-              How I took merchant activation from 40% to ~65%
+              How I rebuilt merchant onboarding and took activation from 40% to ~65%
             </h1>
             <p className="mt-4 text-base text-[var(--portfolio-muted)]">
               Senior Product Manager, Elavon Business Solutions, U.S. Bank
@@ -97,7 +97,7 @@ export default function ElavonActivation() {
               <h2 className="portfolio-section-title"><span />The result</h2>
               <ul className="mt-5 space-y-3">
                 {[
-                  'Activation: 40% to ~65%',
+                  'Activation: 40% before, ~65% for merchants who went through the new onboarding, including training calls',
                   'Time to first transaction: 40 days to 19',
                   'The product has now grown to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume.',
                 ].map((item) => (
