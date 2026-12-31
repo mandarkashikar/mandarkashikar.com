@@ -125,6 +125,22 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
         .map((key) => lesson.answers[key])
     : [];
 
+  // Render lesson text with lightweight markdown: **bold** and *italics*.
+  // HTML is escaped first, so the asterisk syntax is the only markup produced.
+  const mdHtml = (text: string): string => {
+    const escaped = String(text ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return escaped
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold">$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/\n/g, '<br />');
+  };
+  const Md = ({ text, className }: { text: string; className?: string }) => (
+    <span className={className} dangerouslySetInnerHTML={{ __html: mdHtml(text) }} />
+  );
+
   return (
     <>
       <Head>
@@ -172,7 +188,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                   <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[var(--portfolio-surface-2)] flex items-center justify-center text-xs font-medium text-[var(--portfolio-muted)]">
                     {idx + 1}
                   </span>
-                  <span className="text-[var(--portfolio-muted)]">{point}</span>
+                  <Md text={point} className="text-[var(--portfolio-muted)]" />
                 </li>
               ))}
             </ul>
@@ -189,14 +205,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                   key={idx}
                   className="p-4 border border-[var(--portfolio-line)] rounded-lg bg-[var(--portfolio-surface)]"
                 >
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: reason
-                        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold">$1</strong>')
-                        .replace(/\n/g, '<br />'),
-                    }}
-                    className="text-[var(--portfolio-muted)]"
-                  />
+                  <Md text={reason} className="text-[var(--portfolio-muted)]" />
                 </div>
               ))}
             </div>
@@ -219,7 +228,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                         ? `Question ${idx + 1} (Multiple Choice)`
                         : `Question ${idx + 1} (Short Answer)`}
                     </p>
-                    <p className="text-[var(--portfolio-muted)]">{question.question}</p>
+                    <Md text={question.question} className="block text-[var(--portfolio-muted)]" />
                   </div>
 
                   {question.type === 'mcq' && question.options ? (
@@ -237,7 +246,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
                             onChange={() => selectMcqAnswer(idx, optIdx)}
                             className="mt-1"
                           />
-                          <span className="text-[var(--portfolio-muted)]">{option}</span>
+                          <Md text={option} className="text-[var(--portfolio-muted)]" />
                         </label>
                       ))}
                     </div>
@@ -256,15 +265,18 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
 
                   {expandedAnswers.includes(idx) && (
                     <div className="mt-4 pt-4 border-t border-[var(--portfolio-line)]">
-                      <p className="text-sm text-[var(--portfolio-muted)]">
-                        {question.type === 'mcq'
-                          ? getMcqAnswers()[
-                              lesson.quiz.slice(0, idx).filter((q) => q.type === 'mcq').length
-                            ]
-                          : shortAnswers[
-                              lesson.quiz.slice(0, idx).filter((q) => q.type === 'short-answer').length
-                            ]}
-                      </p>
+                      <Md
+                        className="block text-sm text-[var(--portfolio-muted)]"
+                        text={
+                          (question.type === 'mcq'
+                            ? getMcqAnswers()[
+                                lesson.quiz.slice(0, idx).filter((q) => q.type === 'mcq').length
+                              ]
+                            : shortAnswers[
+                                lesson.quiz.slice(0, idx).filter((q) => q.type === 'short-answer').length
+                              ]) || ''
+                        }
+                      />
                     </div>
                   )}
                 </div>
