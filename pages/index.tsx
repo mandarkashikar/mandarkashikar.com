@@ -498,6 +498,18 @@ export default function Home() {
           <section id="projects" className="mb-20 scroll-mt-8">
             <h2 className="portfolio-section-title"><span />Projects</h2>
             <p className="mb-8 text-sm text-[var(--portfolio-muted)]">Things I&apos;ve built to test ideas, sharpen my craft, and learn in public.</p>
+            <Link
+              href="/work/elavon-activation"
+              onClick={() => posthog.capture('case_study_click', { study: 'elavon-activation', location: 'projects-featured' })}
+              className="group mb-4 flex flex-col rounded-lg border border-[var(--portfolio-accent)] bg-[var(--portfolio-surface)] p-5 transition-colors hover:bg-[var(--portfolio-surface-2)]"
+            >
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <h3 className="font-medium text-[var(--portfolio-text)] transition-colors group-hover:text-[var(--portfolio-accent)]">Case study: How I took merchant activation from 40% to ~65%</h3>
+                <span className="shrink-0 rounded-full border border-[var(--portfolio-accent)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--portfolio-accent)]">Featured</span>
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--portfolio-muted)]">At Elavon Business Solutions, I rebuilt onboarding and activation after launch, lifting activation from 40% to ~65% and cutting time to first transaction from 40 days to 19.</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--portfolio-accent)]">Read the case study <span className="transition-transform group-hover:translate-x-1">→</span></span>
+            </Link>
             <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2">
               {projects.map((project) => {
                 const card = (
@@ -636,6 +648,11 @@ export default function Home() {
                     <li key={achievement} className="flex gap-3 text-sm leading-relaxed text-[var(--portfolio-muted)]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--portfolio-accent)]" />{achievement}</li>
                   ))}
                 </ul>
+                {selectedExp.id === 'elavon-2025' && (
+                  <Link href="/work/elavon-activation" onClick={() => posthog.capture('case_study_click', { study: 'elavon-activation', location: 'experience-modal' })} className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[var(--portfolio-accent)] hover:underline">
+                    Read the activation case study <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </div>
               {selectedExp.projects.length > 0 && (
                 <div>
