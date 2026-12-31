@@ -19,7 +19,7 @@ const timelineDataRich = [
       'Launched the Wix–Elavon Payments plugin, enabling existing Wix merchants to accept Elavon payments natively',
       'Launched Elavon Business Solutions Retail Omnicommerce — unifying in-store and online selling for SMB merchants',
       'Grew to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume',
-      'Lifted activation from 40% to ~65% and cut time to first transaction from 40 days to 19, informed by 50+ merchant interviews'
+      'After launch, I rebuilt how merchants get started. Activation rose from 40% to ~65% for merchants who went through the new onboarding, and time to first transaction dropped from 40 days to 19.'
     ],
     projects: [
       {
@@ -351,7 +351,7 @@ export default function Home() {
       description:
         'A PM learning simulator with a Beluga-style group chat UI. You pick a topic and 2 to 4 PM guests, and the app replies in their voice, grounded in local transcript passages for each guest. It has a follow-up loop, a hot-seat prompt, and a session summary with quotes and weekly actions.',
       tags: ['AI / Agents', 'PM Learning', 'Next.js'],
-      link: 'https://github.com/mandarkashikar/lenny-office-hours',
+      link: null,
     },
     {
       name: 'Decoding Agentic Commerce',
@@ -418,7 +418,7 @@ export default function Home() {
             <ul className="space-y-3">
               {[
                 ['about', 'About'],
-                ['projects', 'Projects'],
+                ['projects', 'Work and projects'],
                 ['timeline', 'Timeline'],
                 ['field-notes', 'Field notes'],
                 ['contact', 'Contact'],
@@ -437,7 +437,7 @@ export default function Home() {
             <nav id="mobile-nav" className="mt-7 grid grid-cols-2 gap-2 rounded-lg border border-[var(--portfolio-line)] bg-[var(--portfolio-surface)] p-3 lg:hidden" aria-label="Mobile sections">
               {[
                 ['about', 'About'],
-                ['projects', 'Projects'],
+                ['projects', 'Work and projects'],
                 ['timeline', 'Timeline'],
                 ['field-notes', 'Field notes'],
                 ['contact', 'Contact'],
@@ -468,7 +468,7 @@ export default function Home() {
                 I&apos;m a senior product manager who stays close to the work: I write strategy, run discovery, build the analytics, and use code and AI to make ideas tangible.
               </p>
               <p>
-                I launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. I drove the Wix integration end-to-end. After launch, I found the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion. Activation went from 40% to ~65% and time to first transaction dropped from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
+                I launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. I drove the Wix integration end-to-end. After launch, I found the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion. For merchants who went through the new onboarding, activation rose from 40% to ~65%. Time to first transaction dropped from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
               </p>
               <p>
                 I also lead the AI Builders community across U.S. Bank.
@@ -496,9 +496,21 @@ export default function Home() {
           </section>
 
           <section id="projects" className="mb-20 scroll-mt-8">
-            <h2 className="portfolio-section-title"><span />Projects</h2>
-            <p className="mb-8 text-sm text-[var(--portfolio-muted)]">Things I&apos;ve built to test ideas, sharpen my craft, and learn in public.</p>
-            <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2">
+            <h2 className="portfolio-section-title"><span />Work and projects</h2>
+            <p className="mb-8 text-sm text-[var(--portfolio-muted)]">Work I&apos;ve led, and things I&apos;ve built to test ideas.</p>
+            <Link
+              href="/work/elavon-activation"
+              onClick={() => posthog.capture('case_study_click', { study: 'elavon-activation', location: 'projects-featured' })}
+              className="group mb-4 flex flex-col rounded-lg border border-[var(--portfolio-accent)] bg-[var(--portfolio-surface)] p-5 transition-colors hover:bg-[var(--portfolio-surface-2)]"
+            >
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <h3 className="font-medium text-[var(--portfolio-text)] transition-colors group-hover:text-[var(--portfolio-accent)]">Case study: How I rebuilt merchant onboarding and took activation from 40% to ~65%</h3>
+                <span className="shrink-0 rounded-full border border-[var(--portfolio-accent)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--portfolio-accent)]">Featured</span>
+              </div>
+              <p className="text-sm leading-relaxed text-[var(--portfolio-muted)]">After launch, I rebuilt how merchants get started. Activation rose from 40% to ~65% for merchants who went through the new onboarding, and time to first transaction dropped from 40 days to 19.</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--portfolio-accent)]">Read the case study <span className="transition-transform group-hover:translate-x-1">→</span></span>
+            </Link>
+            <ul className="grid gap-4 sm:auto-rows-fr sm:grid-cols-2">
               {projects.map((project) => {
                 const card = (
                   <>
@@ -636,6 +648,11 @@ export default function Home() {
                     <li key={achievement} className="flex gap-3 text-sm leading-relaxed text-[var(--portfolio-muted)]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--portfolio-accent)]" />{achievement}</li>
                   ))}
                 </ul>
+                {selectedExp.id === 'elavon-2025' && (
+                  <Link href="/work/elavon-activation" onClick={() => posthog.capture('case_study_click', { study: 'elavon-activation', location: 'experience-modal' })} className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[var(--portfolio-accent)] hover:underline">
+                    Read the activation case study <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </div>
               {selectedExp.projects.length > 0 && (
                 <div>
