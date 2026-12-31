@@ -133,6 +133,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
           name="description"
           content={`${lesson.title} — a lesson from the 90-day Decoding Agentic Commerce learning program`}
         />
+        <link rel="canonical" href={`https://mandark.dev/blog/${lesson.day}`} />
       </Head>
       <div className="min-h-screen bg-white dark:bg-black transition-colors">
         {/* Header */}
