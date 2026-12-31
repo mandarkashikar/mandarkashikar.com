@@ -381,14 +381,14 @@ export default function Home() {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <meta property="og:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta property="og:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank. 14 years across product, strategy, and analytics." />
-      <meta property="og:image" content="https://mandark.dev/profile.jpg" />
-      <meta property="og:url" content="https://mandark.dev" />
+      <meta property="og:image" content="https://www.mandark.dev/profile.jpg" />
+      <meta property="og:url" content="https://www.mandark.dev" />
       <meta property="og:type" content="website" />
-      <link rel="canonical" href="https://mandark.dev/" />
+      <link rel="canonical" href="https://www.mandark.dev/" />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta name="twitter:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank." />
-      <meta name="twitter:image" content="https://mandark.dev/profile.jpg" />
+      <meta name="twitter:image" content="https://www.mandark.dev/profile.jpg" />
     </Head>
     <div className="min-h-screen overflow-x-clip bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] transition-colors">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-[var(--portfolio-accent)] focus:px-3 focus:py-2 focus:text-[#14241a]">

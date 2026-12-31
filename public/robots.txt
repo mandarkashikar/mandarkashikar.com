@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mandark.dev/sitemap.xml
+Sitemap: https://www.mandark.dev/sitemap.xml
