@@ -17,7 +17,9 @@ const timelineDataRich = [
     achievements: [
       'Launched Elavon Business Solutions eCommerce — an end-to-end solution combining Wix\'s commerce platform with Elavon payments',
       'Launched the Wix–Elavon Payments plugin, enabling existing Wix merchants to accept Elavon payments natively',
-      'Launched Elavon Business Solutions Retail Omnicommerce — unifying in-store and online selling for SMB merchants'
+      'Launched Elavon Business Solutions Retail Omnicommerce — unifying in-store and online selling for SMB merchants',
+      'Grew to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume',
+      'Lifted activation from 40% to ~65% and cut time to first transaction from 40 days to 19, informed by 50+ merchant interviews'
     ],
     projects: [
       {
@@ -272,7 +274,7 @@ const lifeTimeline = [
     type: '0→1 Product Leadership',
     title: 'Built Elavon Business Solutions from zero to launch',
     organization: 'Elavon / U.S. Bank',
-    description: 'Drove the Wix integration and launched a unified commerce-and-payments platform now used by 1,000 merchants, with ~$800K in contracted ARR and ~$40M in projected annual payment volume.',
+    description: 'Launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. Drove the Wix integration end-to-end and rebuilt the activation motion.',
     experienceId: 'elavon-2025'
   },
 ]
@@ -379,13 +381,14 @@ export default function Home() {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <meta property="og:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta property="og:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank. 14 years across product, strategy, and analytics." />
-      <meta property="og:image" content="https://mandark.dev/profile.jpg" />
-      <meta property="og:url" content="https://mandark.dev" />
+      <meta property="og:image" content="https://www.mandark.dev/profile.jpg" />
+      <meta property="og:url" content="https://www.mandark.dev" />
       <meta property="og:type" content="website" />
+      <link rel="canonical" href="https://www.mandark.dev/" />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta name="twitter:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank." />
-      <meta name="twitter:image" content="https://mandark.dev/profile.jpg" />
+      <meta name="twitter:image" content="https://www.mandark.dev/profile.jpg" />
     </Head>
     <div className="min-h-screen overflow-x-clip bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] transition-colors">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-[var(--portfolio-accent)] focus:px-3 focus:py-2 focus:text-[#14241a]">
@@ -399,7 +402,7 @@ export default function Home() {
               <div className="relative mb-6 h-24 w-24 overflow-hidden rounded-xl ring-1 ring-[var(--portfolio-line)]">
                 <Image src="/profile.jpg" alt="Mandar Kashikar" fill priority className="object-cover" />
               </div>
-              <p className="font-mono text-xs tracking-wide text-[var(--portfolio-accent)]">Senior Product Manager · Super IC</p>
+              <p className="font-mono text-xs tracking-wide text-[var(--portfolio-accent)]">Senior Product Manager, Commerce and Payments</p>
               <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Mandar Kashikar</h1>
               <p className="mt-4 max-w-sm text-base text-[var(--portfolio-muted)]">
                 <span className="text-[var(--portfolio-accent)]" aria-hidden="true">↳ </span>
@@ -473,7 +476,7 @@ export default function Home() {
                 I&apos;m a senior product manager who stays close to the work: I write strategy, run discovery, build the analytics, and use code and AI to make ideas tangible.
               </p>
               <p>
-                At Elavon / U.S. Bank, I took Elavon Business Solutions from zero to launch and drove the Wix integration end-to-end. The platform has reached 1,000 merchants, ~$800K in contracted ARR, and ~$40M in projected annual payment volume. After launch, I uncovered the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion—lifting activation from 40% to ~65% and cutting time to first transaction from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
+                I launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. I drove the Wix integration end-to-end. After launch, I found the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion. Activation went from 40% to ~65% and time to first transaction dropped from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
               </p>
               <p>
                 Outside work, I build practical experiments in AI and commerce—from a LinkedIn slop filter to an AI-powered PM second brain and a 90-day field study on agentic commerce.

@@ -21,6 +21,7 @@ export default function BlogIndex({ lessons }: Props) {
       <Head>
         <title>Decoding Agentic Commerce — A 90-Day Learning Program</title>
         <meta name="description" content="A structured 90-day learning program exploring agentic commerce, AI-powered shopping, and product management strategies." />
+        <link rel="canonical" href="https://www.mandark.dev/blog" />
       </Head>
       <div className="min-h-screen bg-white dark:bg-black transition-colors">
         {/* Header */}
