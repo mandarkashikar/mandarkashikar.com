@@ -186,9 +186,9 @@ const lifeTimeline = [
     period: 'Early years',
     location: 'Wardha, Maharashtra, India',
     type: 'Origins',
-    title: 'Born in a small town in Maharashtra',
+    title: 'Born in Wardha, a small town in Maharashtra',
     organization: 'Wardha',
-    description: 'My story began in Wardha before Pune became the place where I studied engineering and started my career.'
+    description: 'Where my story began, before Pune.'
   },
   {
     period: '2008 – 2012',
@@ -274,7 +274,7 @@ const lifeTimeline = [
     type: '0→1 Product Leadership',
     title: 'Built Elavon Business Solutions from zero to launch',
     organization: 'Elavon / U.S. Bank',
-    description: 'Launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. Drove the Wix integration end-to-end and rebuilt the activation motion.',
+    description: 'Launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. Drove the Wix integration end-to-end and rebuilt the activation motion. I also lead the AI Builders community across U.S. Bank.',
     experienceId: 'elavon-2025'
   },
 ]
@@ -316,56 +316,46 @@ export default function Home() {
     applyTheme(newTheme)
   }
 
-  const projects = [
+  const projects: {
+    name: string
+    status: string
+    image?: string
+    imageAlt?: string
+    description: string
+    tags: string[]
+    link: string | null
+  }[] = [
     {
       name: 'LinkedIn Slop Filter',
-      status: 'Live',
-      statusColor: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
+      status: 'Prototype',
+      image: '/work/slop-filter-demo.png',
+      imageAlt: 'LinkedIn feed with the Slop Filter fading a post marked 90% slop and verifying another at 0% slop',
       description:
-        'Chrome extension that watches your LinkedIn feed and fades AI-generated filler, thought-leader platitudes, and ads in real time. Classifies posts 0–100% slop using local Ollama (fully private) or Jev (TypeSafe AI). Includes hiring post detection and draggable feed UI.',
+        'A Chrome extension that fades AI filler, thought-leader platitudes, and ads in your LinkedIn feed in real time. It scores each post 0 to 100% slop using a local Ollama model or Jev (TypeSafe AI), and flags hiring posts. I install it manually with Load Unpacked; it is not on the Chrome Web Store.',
       tags: ['AI / Agents', 'Chrome Extension', 'Open Source'],
       link: 'https://github.com/mandarkashikar/linkedin-slop-filter',
     },
     {
-      name: 'PM Office Hours Simulator (Lenny\'s)',
-      status: 'Build Challenge',
-      statusColor: 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200',
-      description:
-        'Interactive video-call experience with multi-agent debate. Aggregates Lenny Rachitsky\'s archive (349 posts, 291 transcripts) + other PM voices for immersive learning.',
-      tags: ['AI / Agents', 'PM Learning', 'Next.js'],
-      link: 'https://github.com/mandarkashikar/lenny-office-hours',
-    },
-    {
-      name: 'Buyer Agent ("Surprise Buy")',
-      status: 'In Progress',
-      statusColor: 'bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200',
-      description:
-        'An agentic commerce prototype exploring AI-driven purchasing on behalf of consumers — with configurable spend guardrails, merchant trust signals, and transparent decision logs.',
-      tags: ['AI / Agents', 'Commerce', 'Next.js'],
-      link: null,
-    },
-    {
       name: 'Eat Wisely',
-      status: 'Build Challenge',
-      statusColor: 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200',
+      status: 'Prototype',
+      image: '/work/eat-wisely-demo.gif',
+      imageAlt: 'Eat Wisely app with a menu upload box, a personalization chip, and one-click sample menus',
       description:
-        'A menu scanner that flags allergen risks and recommends dishes you\'ll love based on a personal taste and allergy profile — cross-cuisine matching is the differentiator over a plain allergen filter. Built for the Agentic AI PM Certification.',
+        'A menu scanner that flags allergen risks and suggests dishes you will like, based on a taste and allergy profile. You upload a menu, paste a restaurant or Google Maps link, or use a sample. It runs a local Ollama model and enforces a hard allergen guardrail in code. Built for the Agentic AI PM Certification.',
       tags: ['AI / Agents', 'Consumer', 'Next.js'],
       link: 'https://github.com/mandarkashikar/eat-wisely',
     },
     {
-      name: 'Studio Ocea',
-      status: 'Live',
-      statusColor: 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
+      name: 'Lenny\'s Office Hours',
+      status: 'Prototype',
       description:
-        'Custom artwork brand for modern homes. Co-founded with my wife — handles everything from original prints to commission-based pieces.',
-      tags: ['E-commerce', 'Small Business', 'Art'],
-      link: 'https://studioocea.com',
+        'A PM learning simulator with a Beluga-style group chat UI. You pick a topic and 2 to 4 PM guests, and the app replies in their voice, grounded in local transcript passages for each guest. It has a follow-up loop, a hot-seat prompt, and a session summary with quotes and weekly actions.',
+      tags: ['AI / Agents', 'PM Learning', 'Next.js'],
+      link: 'https://github.com/mandarkashikar/lenny-office-hours',
     },
     {
       name: 'Decoding Agentic Commerce',
       status: 'Active',
-      statusColor: 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200',
       description:
         'A 90-day learning program exploring AI-powered shopping, agent architecture, and product strategy for SMBs.',
       tags: ['Learning', 'Agentic Commerce', 'Product'],
@@ -381,14 +371,16 @@ export default function Home() {
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <meta property="og:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta property="og:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank. 14 years across product, strategy, and analytics." />
-      <meta property="og:image" content="https://www.mandark.dev/profile.jpg" />
+      <meta property="og:image" content="https://www.mandark.dev/og-share.png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta property="og:url" content="https://www.mandark.dev" />
       <meta property="og:type" content="website" />
       <link rel="canonical" href="https://www.mandark.dev/" />
-      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="Mandar Kashikar — Senior PM, Commerce & Payments" />
       <meta name="twitter:description" content="Senior Product Manager building omni-channel commerce solutions at Elavon / U.S. Bank." />
-      <meta name="twitter:image" content="https://www.mandark.dev/profile.jpg" />
+      <meta name="twitter:image" content="https://www.mandark.dev/og-share.png" />
     </Head>
     <div className="min-h-screen overflow-x-clip bg-[var(--portfolio-bg)] text-[var(--portfolio-text)] transition-colors">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-[var(--portfolio-accent)] focus:px-3 focus:py-2 focus:text-[#14241a]">
@@ -479,7 +471,10 @@ export default function Home() {
                 I launched Elavon Business Solutions from zero and grew it to ~1,800 merchants, ~$500K in ARR and ~$18M in 2026 payment volume. I drove the Wix integration end-to-end. After launch, I found the onboarding bottleneck through product data and 50+ merchant interviews, then rebuilt the activation motion. Activation went from 40% to ~65% and time to first transaction dropped from 40 days to 19. My path to product spans engineering, entrepreneurship, strategy consulting, and analytics.
               </p>
               <p>
-                Outside work, I build practical experiments in AI and commerce—from a LinkedIn slop filter to an AI-powered PM second brain and a 90-day field study on agentic commerce.
+                I also lead the AI Builders community across U.S. Bank.
+              </p>
+              <p>
+                Outside work, I build practical experiments in AI and commerce, from a LinkedIn slop filter to a 90-day field study on agentic commerce. With my wife I run <a href="https://studioocea.com" target="_blank" rel="noopener noreferrer" className="text-[var(--portfolio-accent)] hover:underline">Studio Ocea</a>, a small custom-artwork brand for modern homes.
               </p>
             </div>
 
@@ -507,6 +502,12 @@ export default function Home() {
               {projects.map((project) => {
                 const card = (
                   <>
+                    {project.image && (
+                      <div className="mb-4 overflow-hidden rounded-md border border-[var(--portfolio-line)] bg-[var(--portfolio-surface-2)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={project.image} alt={project.imageAlt} loading="lazy" className="block w-full" />
+                      </div>
+                    )}
                     <div className="mb-3 flex items-start justify-between gap-3">
                       <h3 className="font-medium text-[var(--portfolio-text)] transition-colors group-hover:text-[var(--portfolio-accent)]">{project.name}</h3>
                       <span className="shrink-0 rounded-full border border-[var(--portfolio-line)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--portfolio-faint)]">{project.status}</span>
@@ -555,7 +556,7 @@ export default function Home() {
             <h2 className="portfolio-section-title"><span />Life &amp; career timeline</h2>
             <p className="mb-10 max-w-xl text-sm leading-relaxed text-[var(--portfolio-muted)]">From a small-town start in Wardha to engineering in Pune and product leadership in Toronto—the moves, schools, communities, and jobs that shaped how I build.</p>
             <ol className="relative ml-2 border-l border-[var(--portfolio-line)]">
-              {lifeTimeline.map((item) => {
+              {[...lifeTimeline].reverse().map((item) => {
                 const experience = item.experienceId ? timelineDataRich.find((entry) => entry.id === item.experienceId) : undefined
                 const content = (
                   <>

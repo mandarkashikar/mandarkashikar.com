@@ -152,6 +152,7 @@ export default function BlogLesson({ lesson, allLessons }: Props) {
             </div>
             <h1 className="text-4xl font-bold text-black dark:text-white mb-4">{lesson.title}</h1>
             <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+              <span>By Mandar Kashikar</span>
               <time dateTime={lesson.date}>
                 {new Date(lesson.date).toLocaleDateString()}
               </time>
